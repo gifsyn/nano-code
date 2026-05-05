@@ -24,8 +24,8 @@
                 // Markdown
                 "bierner.github-markdown-preview",
                 "DavidAnson.vscode-markdownlint",
-                // PlantUML
-                "jebbs.plantuml",
+                // Bun
+                "oven.bun-vscode",
                 // Others
                 "usernamehw.errorlens",
                 "Gruntfuggly.todo-tree",
