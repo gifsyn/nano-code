@@ -1,0 +1,61 @@
+{
+    "name": "nano-code",
+    "build": {
+        "dockerfile": "./Dockerfile.dev"
+    },
+    "runArgs": ["--hostname", "nano-code"],
+    "workspaceFolder": "/nano-code",
+    "mounts": [
+        "source=${localWorkspaceFolder},target=/nano-code,type=bind"
+    ],
+    "postCreateCommand": [
+        "bash", "-c", "bash -x .devcontainer/postCreateCommand.sh"
+    ],
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                // Docker
+                "ms-azuretools.vscode-containers",
+                "docker.docker",
+                "exiasr.hadolint",
+                // Git
+                "donjayamanne.githistory",
+                "mhutchie.git-graph",
+                // Markdown
+                "bierner.github-markdown-preview",
+                "DavidAnson.vscode-markdownlint",
+                // PlantUML
+                "jebbs.plantuml",
+                // Others
+                "usernamehw.errorlens",
+                "Gruntfuggly.todo-tree",
+                "humao.rest-client",
+                "ms-vsliveshare.vsliveshare",
+                "openai.chatgpt",
+                "anthropic.claude-code"
+            ],
+            "settings": {
+                "files.exclude": {
+                    "**/.git": false
+                },
+                "editor.renderWhitespace": "all",
+                "explorer.compactFolders": false,
+                "terminal.integrated.defaultProfile.linux": "bash",
+                "remote.autoForwardPorts": false,
+                // ==== MarkdownLint ====
+                "json.schemaDownload.trustedDomains": {
+                    "https://raw.githubusercontent.com/DavidAnson/markdownlint/": true
+                },
+                "markdownlint.config": {
+                    "MD007": {
+                        "indent": 4
+                    }
+                },
+                // ==== REST Client ====
+                "rest-client.decodeEscapedUnicodeCharacters": true,
+                // ==== Claude Code ====
+                "claudeCode.disableLoginPrompt": true
+            }
+        }
+    }
+}

@@ -1,0 +1,37 @@
+FROM oven/bun:1.3
+
+SHELL [ "/bin/bash", "-o", "pipefail", "-c" ]
+
+ENV LANG=C.UTF-8
+
+# hadolint ignore=DL3008
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    ca-certificates \
+    git \
+    openssh-client \
+    gpg gpg-agent pinentry-curses \
+    sudo \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+RUN chsh -s /bin/bash bun
+RUN usermod -aG sudo bun \
+    && echo "bun ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/bun \
+    && chmod 440 /etc/sudoers.d/bun
+
+USER bun
+
+RUN mkdir -p "$HOME/.local/bin" && chmod 755 "$HOME/.local/bin"
+
+# hadolint
+# https://github.com/hadolint/hadolint
+RUN curl -LsSf https://github.com/hadolint/hadolint/releases/download/v2.14.0/hadolint-Linux-x86_64 -o "$HOME/.local/bin/hadolint" \
+    && chmod +x "$HOME/.local/bin/hadolint"
+
+ENV DEVCONTAINER=true
+ENV PATH="/home/bun/.bun/bin:$PATH"
+
+ENV BUN_INSTALL_CACHE_DIR=/home/bun/.bun-cache
+RUN mkdir -p $BUN_INSTALL_CACHE_DIR
+
+WORKDIR /nano-code
