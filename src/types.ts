@@ -4,6 +4,9 @@ export type Tool = {
     description: string;
     parameters: Record<string, unknown>; // JSON Schema相当（型チェックは実行時）
     execute: (args: Record<string, unknown>) => Promise<string>;
+    needsApproval: boolean; // 人間の承認が必要か
+    timeout?: number; // ツール固有のタイムアウト
+    retryable?: boolean; // 失敗時にリトライ可能か
 };
 
 // ツール呼び出しの型（LLMからの応答）
