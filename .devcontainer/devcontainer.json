@@ -9,7 +9,7 @@
         "source=${localWorkspaceFolder},target=/nano-code,type=bind"
     ],
     "postCreateCommand": [
-        "bash", "-c", "bash -x .devcontainer/postCreateCommand.sh"
+        "bash", ".devcontainer/postCreateCommand.sh"
     ],
     "customizations": {
         "vscode": {
