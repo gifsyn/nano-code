@@ -1,0 +1,17 @@
+{
+  "name": "nano-code",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.94.0",
+    "@google/genai": "^1.52.0",
+    "openai": "^6.36.0"
+  }
+}
